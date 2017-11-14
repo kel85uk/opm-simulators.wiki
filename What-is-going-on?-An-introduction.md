@@ -8,6 +8,11 @@ The Simulator class for all of these different problem types is always Simulator
 
 Check run(...) in SimulatorFullyImplicitBlackoilEbos.hpp
 
+In the run, it calls AdaptiveTimeStepping_impl -> NonlinearSolver -> BlackoilModelEbos.nonlinearIteration(...)
+
+Within nonlinearIteration -> assemble -> wellModel.assemble(iterationIdx,dt) [Biggest clue!]
+-> getConvergence
+
 Clue as to which equation variable indices -> convertInput(...)
 
 WellModel ==> BlackoilWellModel
