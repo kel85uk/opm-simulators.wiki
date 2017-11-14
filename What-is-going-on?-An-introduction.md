@@ -1,0 +1,13 @@
+So, here's what my understanding is so far of the flow code.
+
+We start with flow.cpp, and depending on which phases are active and present in the eclipse input deck, we call the relevant main functions. For our test input deck, there's just water and oil. So, it calls 
+
+FlowMainEbos< TTAG(EclFlowOilWaterProblem) > mainfunc, which then executes i.e. (call FlowMainEbos execute function with EclFlowOilWaterProblem as the problem type). Within execute of FlowMainEbos, it calls the runSimulator() which calls the simulator.run() using the reservoirstate as defined by Simulator.
+
+The Simulator class for all of these different problem types is always SimulatorFullyImplicitBlackoilEbos.hpp. This class uses the BlackoilState (opm-core) and BlackOilFluidSystem (opm-material). Model is BlackoilModelEbos.hpp
+
+Check run(...) in SimulatorFullyImplicitBlackoilEbos.hpp
+
+Clue as to which equation variable indices -> convertInput(...)
+
+WellModel ==> BlackoilWellModel
