@@ -11,3 +11,5 @@ Check run(...) in SimulatorFullyImplicitBlackoilEbos.hpp
 Clue as to which equation variable indices -> convertInput(...)
 
 WellModel ==> BlackoilWellModel
+
+Take particular note: While reading the classes, sometimes there's also class_impl.hpp, that's a preprocessor trick, why it's being done? You tell me... For example, NonlinearSolver.hpp adds a tiny line... #include "NonlinearSolver_impl.hpp", which supposedly does the implementation inline... bwoah...
