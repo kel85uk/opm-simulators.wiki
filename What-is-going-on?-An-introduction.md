@@ -21,6 +21,7 @@ Clue as to which equation variable indices -> convertInput(...)
 
 # Well model
 WellModel ==> BlackoilWellModel
+* Need to discuss this with Kai. Let's send him an email tomorrow (11/16/2017)
 
 # The issue with impl...
 Take particular note: While reading the classes, sometimes there's also class_impl.hpp, that's a preprocessor trick, why it's being done? You tell me... For example, NonlinearSolver.hpp adds a tiny line... #include "NonlinearSolver_impl.hpp", which supposedly does the implementation inline... bwoah...
