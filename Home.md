@@ -20,27 +20,3 @@ Assumptions: Global grid index will be resolved at the opm-parser level
 Questions to be asked to the community:
 1. How to extract grid information related to AQUANCON?
 2. If Wells are considered as BCs, then do we need a separate interface for boundary conditions (superclass)
-
-
-
-For this evening:
-
-Test the parsing of aqutab by just giving an output of a table of aqutab.
-example implementation is in eclmateriallawmanager.
-  void readGasOilEffectiveParametersSlgof_(GasOilEffectiveTwoPhaseParams& effParams,
-                                             Scalar Swco,
-                                             const Opm::SlgofTable& slgofTable)
-    {
-        // convert the saturations of the SLGOF keyword from "liquid" to oil saturations
-        std::vector<double> SoSamples(slgofTable.numRows());
-        std::vector<double> SoKroSamples(slgofTable.numRows());
-        for (size_t sampleIdx = 0; sampleIdx < slgofTable.numRows(); ++ sampleIdx) {
-            SoSamples[sampleIdx] = slgofTable.get("SL", sampleIdx);
-            SoKroSamples[sampleIdx] = slgofTable.get("SL", sampleIdx) - Swco;
-        }
-
-        effParams.setKrwSamples(SoKroSamples, slgofTable.getColumn("KROG").vectorCopy());
-        effParams.setKrnSamples(SoSamples, slgofTable.getColumn("KRG").vectorCopy());
-        effParams.setPcnwSamples(SoSamples, slgofTable.getColumn("PCOG").vectorCopy());
-        effParams.finalize();
-    }
