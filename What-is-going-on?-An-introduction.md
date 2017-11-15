@@ -1,4 +1,4 @@
-So, here's what my understanding is so far of the flow code.
+So, here's what my understanding is, so far of the flow code.
 
 # Flow.cpp
 We start with flow.cpp, and depending on which phases are active and present in the eclipse input deck, we call the relevant main functions. For our test input deck, there's just water and oil. So, it calls 
