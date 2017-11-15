@@ -27,4 +27,5 @@ WellModel ==> BlackoilWellModel
 Take particular note: While reading the classes, sometimes there's also class_impl.hpp, that's a preprocessor trick, why it's being done? You tell me... For example, NonlinearSolver.hpp adds a tiny line... #include "NonlinearSolver_impl.hpp", which supposedly does the implementation inline... bwoah...
 
 # Other important stuff
-Extremely important to have this because it helps when we want to assemble the matrix and solve the aquifer equations: https://www.dune-project.org/pdf/dune-cheat-sheet.pdf
+Extremely important to have this because it helps when we want to assemble the matrix and solve the aquifer equations:
+[Original_dune_cheat_sheet](https://www.dune-project.org/pdf/dune-cheat-sheet.pdf)
