@@ -13,6 +13,17 @@ Check run(...) in SimulatorFullyImplicitBlackoilEbos.hpp
 
 In the run, it calls AdaptiveTimeStepping_impl -> NonlinearSolver -> BlackoilModelEbos.nonlinearIteration(...)
 
+## In BlackoilModelEbos.hpp -> nonlinearIteration(iteration, timer, nonlinear_solver&, reservoir_state&, well_state&)
+/// Called once per nonlinear iteration.
+        /// This model will perform a Newton-Raphson update, changing reservoir_state
+        /// and well_state. It will also use the nonlinear_solver to do relaxation of
+        /// updates if necessary.
+        /// \param[in] iteration              should be 0 for the first call of a new timestep
+        /// \param[in] timer                  simulation timer
+        /// \param[in] nonlinear_solver       nonlinear solver used (for oscillation/relaxation control)
+        /// \param[in, out] reservoir_state   reservoir state variables
+        /// \param[in, out] well_state        well state variables
+
 ## Equations assemble!
 Within nonlinearIteration -> assemble -> wellModel.assemble(iterationIdx,dt) [Biggest clue!]
 -> getConvergence
