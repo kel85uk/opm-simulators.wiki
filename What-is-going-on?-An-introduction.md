@@ -13,6 +13,8 @@ Check run(...) in SimulatorFullyImplicitBlackoilEbos.hpp
 
 In the run, it calls AdaptiveTimeStepping_impl -> NonlinearSolver -> BlackoilModelEbos.nonlinearIteration(...)
 
+Within the NonlinearSolver, the PhysicalModel is almost always the type BlackoilModelEbos
+
 ## In BlackoilModelEbos.hpp -> nonlinearIteration(iteration, timer, nonlinear_solver&, reservoir_state&, well_state&)
 /// Called once per nonlinear iteration.
         /// This model will perform a Newton-Raphson update, changing reservoir_state
