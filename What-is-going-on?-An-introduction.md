@@ -42,7 +42,13 @@ Within the NonlinearSolver, the PhysicalModel is almost always the type Blackoil
     /// gas). In a two-phase simulation, either sw or xvar is not
     /// used, depending on which phase is missing.
 
-Within nonlinearIteration -> assemble -> wellModel.assemble(iterationIdx,dt) [Biggest clue!]
+
+Within nonlinearIteration -> assemble
+It calls assembleMassBalance which calls the blackoilmodel.hh from ewoms, which sets a NewtonMethod as Ewoms::BlackOilNewtonMethod, which is a friend of newtonmethod.hh
+
+Worthwhile checking out newtonmethod.hh -> apply()
+
+wellModel.assemble(iterationIdx,dt) [Biggest clue!]
 -> getConvergence
 
 Clue as to which equation variable indices -> convertInput(...)
