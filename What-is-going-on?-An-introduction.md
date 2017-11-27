@@ -27,6 +27,21 @@ Within the NonlinearSolver, the PhysicalModel is almost always the type Blackoil
         /// \param[in, out] well_state        well state variables
 
 ## Equations assemble!
+/// Residual structure of the fully implicit solver.
+    /// All equations are given as AD types, with multiple
+    /// jacobian blocks corresponding to the primary unknowns. The
+    /// primary unknowns are for a three-phase simulation, in order:
+    ///    p    (pressure)
+    ///    sw   (water saturation)
+    ///    xvar (gas saturation, gas-oil ratio or oil-gas ratio)
+    ///    qs   (well outflows by well and phase)
+    ///    bhp  (bottom hole pressures)
+    /// In the above, the xvar variable will have a different
+    /// meaning from cell to cell, corresponding to the state in
+    /// that cell (saturated, undersaturated oil or undersaturated
+    /// gas). In a two-phase simulation, either sw or xvar is not
+    /// used, depending on which phase is missing.
+
 Within nonlinearIteration -> assemble -> wellModel.assemble(iterationIdx,dt) [Biggest clue!]
 -> getConvergence
 
