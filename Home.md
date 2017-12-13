@@ -1,3 +1,5 @@
+[![Build Status](https://travis-ci.org/kel85uk/opm-simulators.svg?branch=task%2F%233%2FBlackoilAquiferModel)](https://travis-ci.org/kel85uk/opm-simulators)
+
 This will be my daily logbook.
 
 Main tasks as laid out by the todo.txt in the project directory:
